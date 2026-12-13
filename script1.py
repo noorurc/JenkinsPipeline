@@ -1,7 +1,7 @@
 from nornir import InitNornir
 from nornir_netmiko.tasks import netmiko_send_config
 from nornir_utils.plugins.tasks.data import load_yaml
-from nornir_jinaj2.plugins.tasks import template_file
+from nornir_jinja2.plugins.tasks import template_file
 from nornir_utils.plugins.functions import print_result
 import sys
 
