@@ -1,0 +1,18 @@
+---
+R3:
+  hostname: "192.168.83.133"
+  groups:
+    - juniper
+    - uk
+  data: 
+    bgp: 65001
+    device_name: "R3"
+
+R4:
+  hostname: "192.168.83.134"
+  groups:
+    - juniper
+    - usa
+  data: 
+    bgp: 65002
+    device_name: "R4"
