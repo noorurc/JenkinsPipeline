@@ -1,9 +1,0 @@
-<rpc>
-    <interface>
-        <name>
-            <ip-address>
-                8.8.8.8
-            </ip-address>
-        </name>
-    </interface>
-</rpc>

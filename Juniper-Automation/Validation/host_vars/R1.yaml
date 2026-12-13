@@ -1,7 +1,0 @@
----
-
-BGP:
-  ASN: 5
-  group: "myBGPGroup"
-  type: "internal"
-  

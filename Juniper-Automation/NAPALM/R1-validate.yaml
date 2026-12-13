@@ -1,9 +1,0 @@
----
-- get_facts:
-    fqdn: R1-NAPALM
-    hostname: R1-NAPALM
-    model: VSRX
-    os_version: 23.2R2.21
-    serial_number: 6bb7f41ac5e1
-    uptime: 18717.0
-    vendor: Juniper

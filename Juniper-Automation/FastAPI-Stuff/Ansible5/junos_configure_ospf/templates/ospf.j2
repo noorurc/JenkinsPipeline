@@ -1,7 +1,0 @@
-{% if OSPF is defined %}
-delete protocols ospf
-{% for line in OSPF ['configs'] %}
-set protocols ospf area {{ line['area'] }} interface {{ line['interface0'] }} (for ge-0/0/0.0)
-set protocols ospf area {{ line['area'] }} interface {{ line['interface1'] }} (for ge-0/0/1.0) 
-{% endfor %}
-{% endif %}
