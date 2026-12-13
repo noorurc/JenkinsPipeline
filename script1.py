@@ -18,7 +18,7 @@ def generate_config(task):
     ospf_config = ospf_result.splitlines()
     task.run(task=netmiko_send_config, config_commands=ospf_config)
 
-juniper_nr = nr.filter(platform=="juniper_junos")
+juniper_nr = nr.filter(platform="juniper_junos")
 load_results =juniper_nr.run(task=load_vars)
 config_results = juniper_nr.run(task=generate_config)
 print_result(load_results)
