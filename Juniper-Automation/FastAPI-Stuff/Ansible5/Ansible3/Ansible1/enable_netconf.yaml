@@ -1,0 +1,11 @@
+---
+
+- name: "Enable NETCONF on devices"
+  hosts: juniper
+  connection: network_cli
+
+  tasks:
+    - name: "enable the netconf config"
+      junipernetworks.junos.junos_hostname:
+        listens_on: 830
+        state: present

@@ -1,0 +1,15 @@
+---
+
+- name: "get facts play"
+  hosts: R1
+
+  tasks:
+    - name: "Push some SNMP"
+      junipernetworks.junos.junos_hostname:
+        config:
+          hostname: "R1-Ansible"
+      register: junos_conf
+
+    - name: "print conf"
+      debug:
+        msg: "{{ junos_conf}}"

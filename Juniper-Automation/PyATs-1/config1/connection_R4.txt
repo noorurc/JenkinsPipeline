@@ -1,0 +1,38 @@
+
+2026-12-05 11:33:59,695: %UNICON-INFO: +++ R4 logfile config1/connection_R4.txt +++
+
+2026-12-05 11:33:59,696: %UNICON-INFO: +++ Unicon plugin junos (unicon.plugins.junos) +++
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+
+2026-12-05 11:33:59,816: %UNICON-INFO: +++ connection to spawn: ssh -l noorur 192.168.83.134, id: 134849936607088 +++
+
+2026-12-05 11:33:59,817: %UNICON-ERROR: Use log_file() service for setting log file
+
+2026-12-05 11:33:59,817: %UNICON-INFO: connection to R4
+(noorur@192.168.83.134) Password:
+Last login: Sat Dec  5 11:28:19 2026 from 192.168.83.130
+--- JUNOS 23.2R2.21 Kernel 64-bit XEN JNPR-12.1-20240103.68b4802_buil
+noorur@R4> 
+
+2026-12-05 11:34:00,056: %UNICON-INFO: +++ R4 with via 'cli': enable +++
+
+2026-12-05 11:34:00,057: %UNICON-INFO: Storing credentials from default as current_credentials
+
+2026-12-05 11:34:00,058: %UNICON-INFO: +++ initializing handle +++
+
+2026-12-05 11:34:00,058: %UNICON-INFO: +++ R4 with via 'cli': enable +++
+
+2026-12-05 11:34:00,188: %UNICON-INFO: +++ R4 with via 'cli': executing command 'set cli screen-length 0' +++
+set cli screen-length 0 
+Screen length set to 0
+
+noorur@R4> 
+
+2026-12-05 11:34:00,401: %UNICON-INFO: +++ R4 with via 'cli': executing command 'set cli screen-width 0' +++
+set cli screen-width 0 
+Screen width set to 0
+
+noorur@R4> 

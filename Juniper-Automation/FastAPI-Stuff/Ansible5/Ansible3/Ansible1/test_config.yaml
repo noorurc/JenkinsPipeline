@@ -1,0 +1,17 @@
+---
+
+- name: "get facts play"
+  hosts: europe
+
+  tasks:
+    - name: "Push some SNMP"
+      junipernetworks.junos.junos_config:
+        lines:
+        - set snmp community ANSIBLE1
+        - set snmp community ANSIBLE2
+        - set snmp community ANSIBLE3
+      register: junos_conf
+
+    - name: "print conf"
+      debug:
+        msg: "{{ junos_conf }}"

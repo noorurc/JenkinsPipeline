@@ -1,0 +1,32 @@
+---
+R1:
+  hostname: "192.168.83.131"
+  groups:
+    - juniper
+    - uk
+  data: 
+    bgp: 65001
+
+R2:
+  hostname: "192.168.83.132"
+  groups:
+    - juniper
+    - usa
+  data: 
+    bgp: 65002
+
+R3:
+  hostname: "192.168.83.133"
+  groups:
+    - juniper
+    - europe
+  data: 
+    bgp: 65003
+
+R4:
+  hostname: "192.168.83.134"
+  groups:
+    - juniper
+    - asia
+  data: 
+    bgp: 65004

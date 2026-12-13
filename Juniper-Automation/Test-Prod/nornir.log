@@ -1,0 +1,153 @@
+2026-12-12 21:46:27,712 -  nornir.core -     INFO -        run() - Running task 'test_connect' with args {} on 2 hosts
+2026-12-12 21:46:27,890 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'netmiko_send_command' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/paramiko/client.py", line 780, in _auth
+    raise SSHException("No authentication methods available")
+paramiko.ssh_exception.SSHException: No authentication methods available
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_netmiko/tasks/netmiko_send_command.py", line 26, in netmiko_send_command
+    net_connect = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/inventory.py", line 600, in get_connection
+    self.open_connection(
+    ~~~~~~~~~~~~~~~~~~~~^
+        connection=connection,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        extras=conn.extras,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/inventory.py", line 654, in open_connection
+    conn_obj.open(
+    ~~~~~~~~~~~~~^
+        hostname=hostname,
+        ^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        configuration=configuration,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 1206, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: 
+A paramiko SSHException occurred during connection creation:
+
+No authentication methods available
+
+
+2026-12-12 21:46:27,895 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'netmiko_send_command' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 1153, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/paramiko/client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/paramiko/client.py", line 780, in _auth
+    raise SSHException("No authentication methods available")
+paramiko.ssh_exception.SSHException: No authentication methods available
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_netmiko/tasks/netmiko_send_command.py", line 26, in netmiko_send_command
+    net_connect = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/inventory.py", line 600, in get_connection
+    self.open_connection(
+    ~~~~~~~~~~~~~~~~~~~~^
+        connection=connection,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        extras=conn.extras,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/inventory.py", line 654, in open_connection
+    conn_obj.open(
+    ~~~~~~~~~~~~~^
+        hostname=hostname,
+        ^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        configuration=configuration,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/ssh_dispatcher.py", line 516, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 491, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 509, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/netmiko/base_connection.py", line 1206, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: 
+A paramiko SSHException occurred during connection creation:
+
+No authentication methods available
+
+
+2026-12-12 21:46:27,899 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'test_connect' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/Test-Prod/script1.py", line 8, in test_connect
+    task.run(task=netmiko_send_command, command_string="show configuration")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+
+2026-12-12 21:46:27,904 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'test_connect' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/Test-Prod/script1.py", line 8, in test_connect
+    task.run(task=netmiko_send_command, command_string="show configuration")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: netmiko_send_command (failed)
+
+2026-12-12 21:47:21,805 -  nornir.core -     INFO -        run() - Running task 'test_connect' with args {} on 2 hosts
+2026-12-12 21:51:48,148 -  nornir.core -     INFO -        run() - Running task 'test_connect' with args {} on 2 hosts

@@ -1,0 +1,932 @@
+2026-11-29 22:28:54,513 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:34:31,374 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:35:21,507 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:35:35,946 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:36:35,665 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:36:35,673 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip6.py", line 8, in test_stuff
+    task.run(task=pyez_get_config)
+                  ^^^^^^^^^^^^^^^
+NameError: name 'pyez_get_config' is not defined
+2026-11-29 22:36:35,675 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip6.py", line 8, in test_stuff
+    task.run(task=pyez_get_config)
+                  ^^^^^^^^^^^^^^^
+NameError: name 'pyez_get_config' is not defined
+2026-11-29 22:36:35,679 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip6.py", line 8, in test_stuff
+    task.run(task=pyez_get_config)
+                  ^^^^^^^^^^^^^^^
+NameError: name 'pyez_get_config' is not defined
+2026-11-29 22:36:35,683 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip6.py", line 8, in test_stuff
+    task.run(task=pyez_get_config)
+                  ^^^^^^^^^^^^^^^
+NameError: name 'pyez_get_config' is not defined
+2026-11-29 22:38:37,031 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:39:10,972 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:42:35,138 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:42:36,166 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 376, in _request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: syntax error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: syntax error)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error)
+2026-11-29 22:42:36,175 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 9, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:42:36,185 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 376, in _request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: syntax error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: syntax error)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error)
+2026-11-29 22:42:36,193 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 9, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:42:36,208 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 376, in _request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: syntax error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: syntax error)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error)
+2026-11-29 22:42:36,212 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 9, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:42:37,083 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 376, in _request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: syntax error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: syntax error)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error)
+2026-11-29 22:42:37,090 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 9, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:18,643 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:44:19,669 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:19,680 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:19,679 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:19,689 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:19,695 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:19,700 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:20,562 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:20,570 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:36,128 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:44:37,170 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:37,176 - nornir.core.task -    ERROR -      start() - Host 'R1': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:37,193 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:37,206 - nornir.core.task -    ERROR -      start() - Host 'R3': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:37,206 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:37,213 - nornir.core.task -    ERROR -      start() - Host 'R2': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:44:38,086 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'pyez_config' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 841, in execute
+    rpc_rsp_e = self._rpc_reply(
+        rpc_cmd_e,
+        ignore_warning=ignore_warning,
+        filter_xml=kvargs.get("filter_xml"),
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 162, in wrapper
+    raise ex
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 117, in wrapper
+    rsp = function(self, *args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 1533, in _rpc_reply
+    return self._conn.rpc(rpc_cmd_e, filter_xml)._NCElement__doc
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/manager.py", line 312, in execute
+    return cls(self._session,
+           ~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+               raise_mode=self._raise_mode,
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               huge_tree=self._huge_tree).request(*args, **kwds)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/third_party/juniper/rpc.py", line 52, in request
+    return self._request(rpc)
+           ~~~~~~~~~~~~~^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/ncclient/operations/rpc.py", line 374, in _request
+    raise RPCError(to_ele(self._reply._raw), errs=errors)
+ncclient.operations.rpc.RPCError: error: syntax error
+error: missing terminating quote
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 500, in try_load
+    got = self.rpc.load_config(
+        rpc_contents, ignore_warning=ignore_warning, **rpc_xattrs
+    )
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/rpcmeta.py", line 288, in load_config
+    return self._junos.execute(rpc, ignore_warning=ignore_warning)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 76, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/decorators.py", line 31, in wrapper
+    return function(*args, **kwargs)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/device.py", line 861, in execute
+    raise EzErrors.RpcError(cmd=rpc_cmd_e, rsp=rsp, errs=ex)
+jnpr.junos.exception.RpcError: RpcError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir_pyez/plugins/tasks/pyez_config.py", line 32, in pyez_config
+    config.load(payload, format='text', update=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 589, in load
+    return try_load(rpc_contents, rpc_xattrs, ignore_warning=ignore_warning)
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/jnpr/junos/utils/config.py", line 506, in try_load
+    raise ConfigLoadError(cmd=err.cmd, rsp=err.rsp, errs=err.errs)
+jnpr.junos.exception.ConfigLoadError: ConfigLoadError(severity: error, bad_element: set, message: error: syntax error
+error: missing terminating quote)
+2026-11-29 22:44:38,091 - nornir.core.task -    ERROR -      start() - Host 'R4': task 'test_stuff' failed
+Traceback (most recent call last):
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 112, in start
+    r = self.task(self, **self.params)
+  File "/home/noorur/Documents/Juniper-Automation/PyEZ-1/scrip7.py", line 10, in test_stuff
+    task.run(task=pyez_config, payload=snmp_config)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/noorur/Documents/Juniper-Automation/.venv/lib/python3.14/site-packages/nornir/core/task.py", line 186, in run
+    raise NornirSubTaskError(task=run_task, result=r)
+nornir.core.exceptions.NornirSubTaskError: Subtask: pyez_config (failed)
+
+2026-11-29 22:45:44,831 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts
+2026-11-29 22:51:19,417 -  nornir.core -     INFO -        run() - Running task 'test_stuff' with args {} on 4 hosts

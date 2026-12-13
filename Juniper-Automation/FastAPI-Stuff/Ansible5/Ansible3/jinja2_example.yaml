@@ -1,0 +1,15 @@
+---
+
+- name: "testing Jinja2 Template"
+  hosts: juniper
+
+  tasks:
+    
+    - name: "Test Template"
+      junipernetworks.junos.junos_config:
+        src: "ntp.j2"
+      register: result
+
+    - name: "Print the result"
+      debug:
+        msg: "{{ result }}"

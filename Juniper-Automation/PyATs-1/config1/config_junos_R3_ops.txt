@@ -1,0 +1,233 @@
+{
+  "## Last commit: 2026-11-30 13:11:21 UTC by noorur": {},
+  "interfaces {": {
+    "fxp0 {": {
+      "unit 0 {": {
+        "family inet {": {
+          "address 192.168.83.133/24;": {}
+        },
+        "}": {}
+      },
+      "}": {}
+    },
+    "ge-0/0/0 {": {
+      "unit 0 {": {
+        "family inet {": {
+          "address 192.168.34.1/24;": {}
+        },
+        "family mpls;": {},
+        "}": {}
+      },
+      "}": {}
+    },
+    "ge-0/0/1 {": {
+      "unit 0 {": {
+        "family inet {": {
+          "address 192.168.13.2/24;": {}
+        },
+        "family mpls;": {},
+        "}": {}
+      },
+      "}": {}
+    },
+    "ge-0/0/3 {": {
+      "encapsulation vlan-vpls;": {},
+      "unit 512 {": {
+        "encapsulation vlan-vpls;": {},
+        "family vpls;": {},
+        "vlan-id 512;": {}
+      },
+      "unit 513 {": {
+        "encapsulation vlan-vpls;": {},
+        "family vpls;": {},
+        "vlan-id 513;": {}
+      },
+      "unit 514 {": {
+        "encapsulation vlan-vpls;": {},
+        "family vpls;": {},
+        "vlan-id 514;": {}
+      },
+      "vlan-tagging;": {},
+      "}": {}
+    },
+    "lo0 {": {
+      "unit 0 {": {
+        "family inet {": {
+          "address 3.3.3.3/24;": {}
+        },
+        "family mpls;": {},
+        "}": {}
+      },
+      "}": {}
+    },
+    "}": {}
+  },
+  "protocols {": {
+    "bgp {": {
+      "group iBGP {": {
+        "family l2vpn {": {
+          "signaling;": {}
+        },
+        "local-address 3.3.3.3;": {},
+        "neighbor 1.1.1.1;": {},
+        "neighbor 7.7.7.7;": {},
+        "type internal;": {},
+        "}": {}
+      },
+      "}": {}
+    },
+    "ldp {": {
+      "interface ge-0/0/0.0;": {},
+      "interface ge-0/0/1.0;": {},
+      "interface lo0.0;": {},
+      "session-protection;": {},
+      "transport-address 3.3.3.3;": {}
+    },
+    "mpls {": {
+      "interface ge-0/0/0.0;": {},
+      "interface ge-0/0/1.0;": {},
+      "interface lo0.0;": {}
+    },
+    "ospf {": {
+      "area 0.0.0.0 {": {
+        "interface ge-0/0/0.0;": {},
+        "interface ge-0/0/1.0;": {},
+        "interface lo0.0;": {}
+      },
+      "}": {}
+    },
+    "}": {}
+  },
+  "routing-instances {": {
+    "Customer1 {": {
+      "instance-type vpls;": {},
+      "interface ge-0/0/3.512;": {},
+      "interface ge-0/0/3.513;": {},
+      "interface ge-0/0/3.514;": {},
+      "protocols {": {
+        "vpls {": {
+          "no-tunnel-services;": {},
+          "site Customer1 {": {
+            "interface ge-0/0/3.512;": {},
+            "interface ge-0/0/3.513;": {},
+            "interface ge-0/0/3.514;": {},
+            "site-identifier 3;": {}
+          },
+          "site-range 10;": {},
+          "}": {}
+        },
+        "}": {}
+      },
+      "route-distinguisher 3.3.3.3:1;": {},
+      "vrf-target target:65110:1;": {},
+      "}": {}
+    },
+    "}": {}
+  },
+  "routing-options {": {
+    "autonomous-system 65110;": {},
+    "router-id 3.3.3.3;": {}
+  },
+  "security {": {
+    "forwarding-options {": {
+      "family {": {
+        "mpls {": {
+          "mode packet-based;": {}
+        },
+        "}": {}
+      },
+      "}": {}
+    },
+    "}": {}
+  },
+  "snmp {": {
+    "community 111111;": {},
+    "community 333333;": {},
+    "community ANSIBLE1;": {},
+    "community ANSIBLE2;": {},
+    "community ANSIBLE3;": {},
+    "community NETMIKO;": {},
+    "community Nornir;": {},
+    "community R1-COM1;": {},
+    "community R1-COM2;": {},
+    "community R3-COM1;": {},
+    "community R3-COM2;": {},
+    "community R3-Com1;": {},
+    "community R3-Com2;": {},
+    "community R3-Com3;": {},
+    "community R3;": {},
+    "community UNDEFINED;": {}
+  },
+  "system {": {
+    "export-format {": {
+      "state-data {": {
+        "json {": {
+          "compact;": {}
+        },
+        "}": {}
+      },
+      "}": {}
+    },
+    "host-name R3;": {},
+    "license {": {
+      "autoupdate {": {
+        "url https://ae1.juniper.net/junos/key_retrieval;": {}
+      },
+      "}": {}
+    },
+    "login {": {
+      "user noorur {": {
+        "authentication {": {
+          "encrypted-password \"$6$tkLvlE7j$TiXXwSn0.cZMl4D0.v5ePVOtui0KCeGnVKTqC3LBdZoCVY5y5i5idmo6ejYbRC6NWC.68BUuA1oLd7Qybe9lM1\"; ## SECRET-DATA": {}
+        },
+        "class super-user;": {},
+        "uid 2000;": {},
+        "}": {}
+      },
+      "}": {}
+    },
+    "ntp {": {
+      "server 33.33.33.33;": {},
+      "server 66.77.88.99;": {}
+    },
+    "root-authentication {": {
+      "encrypted-password \"$6$ow6JH1Z9$mocmavvS1R7CINu9I5xkUhosXBcIC3/0AakSOYr69VEEUdzswmtEeGqG0I8RYxCIommOj1BshgvIyC4Qkiwqg.\"; ## SECRET-DATA": {}
+    },
+    "services {": {
+      "netconf {": {
+        "ssh {": {
+          "port 830;": {}
+        },
+        "}": {}
+      },
+      "rest {": {
+        "http;": {}
+      },
+      "ssh;": {},
+      "web-management {": {
+        "http {": {
+          "interface fxp0.0;": {}
+        },
+        "https {": {
+          "interface fxp0.0;": {},
+          "system-generated-certificate;": {}
+        },
+        "}": {}
+      },
+      "}": {}
+    },
+    "syslog {": {
+      "file interactive-commands {": {
+        "interactive-commands any;": {}
+      },
+      "file messages {": {
+        "any any;": {},
+        "authorization info;": {}
+      },
+      "}": {}
+    },
+    "}": {}
+  },
+  "version 23.2R2.21;": {},
+  "}": {}
+}

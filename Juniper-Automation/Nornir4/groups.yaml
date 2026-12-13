@@ -1,0 +1,8 @@
+---
+
+uk: {}
+usa: {}
+europe: {}
+asia: {}
+juniper:
+  platform: "juniper_junos"

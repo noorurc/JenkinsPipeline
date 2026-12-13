@@ -1,0 +1,30 @@
+---
+- name: pull some SNMP info
+  hosts: juniper
+  gather_facts: false
+  connection: local
+  vars:
+    base_url: "http://{{ ansible_host }}:3000/rpc"
+    endpoint: "/get-ospf-interface-information"
+    headers:
+      Accept: "application/json"
+      Content-Type: "application/json"
+      Authorization: "Basic {{ 'noorur:Juniper123' | b64encode }}"
+
+  tasks:
+    - name: "Task 1 - Sending HTTP request"
+      uri:
+        url: "{{ base_url }}{{ endpoint }}"
+        method: POST
+        headers: "{{ headers }}"
+        return_content: true
+      register: result
+
+    - name: "To ensure the request was successful"
+      fail:
+        msg: "ERROR! The Request failed with the status code {{ result.status }}"
+      when: result.status != 200
+
+    - name: "Print Output"
+      debug:
+        msg: "{{ result }}"

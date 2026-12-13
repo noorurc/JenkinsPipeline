@@ -1,0 +1,12 @@
+---
+SNMPCOMMUNITIES:
+  - "R3-Com1"
+  - "R3-Com2"
+  - "R3-Com3"
+
+OSPF:
+  area: "0.0.0.0"
+  interfaces:
+    - "ge0/0/0.0"
+    - "ge0/0/1.0"
+    - "lo0.0"

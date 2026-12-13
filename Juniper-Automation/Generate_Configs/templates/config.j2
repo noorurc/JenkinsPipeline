@@ -1,0 +1,41 @@
+set system host-name {{ HOSTNAME }}
+
+set protocols ldp transport-address {{ ROUTER_ID }}
+
+set routing-options router-id {{ ROUTER_ID }}
+
+set protocols ldp session-protection
+
+
+{% for line in OSPF %}
+set protocols ospf area {{ line["area"] }} interface {{ line["interface"] }}
+{% endfor %}
+
+{% for line in SNMP %}
+set snmp community {{ line["community"] }}
+{% endfor %}
+
+{% for line in INTERFACE_IP %}
+set interfaces {{ line["interface"] }} unit 0 family inet address {{ line["IP"] }}
+set interfaces {{ line["interface"] }} unit 0 family mpls
+{% endfor %}
+
+{% for line in PROTOCOLS %}
+set protocols {{ line["protocol"] }} interface {{ line["interface"] }}
+{% endfor %}
+
+{% for line in FXP %}
+set interfaces fxp0 unit 0 family inet address {{ line["fxp-address"] }}
+{% endfor %}
+
+{% if BGP is defined %}
+set routing-options autonomous-system {{ ASN }}
+set protocols bgp group iBGP type internal
+set protocols bgp group iBGP local-address {{ ROUTER_ID }}
+set protocols bgp group iBGP family l2vpn signaling
+{% for line in BGP %}
+set protocols bgp group iBGP neighbor {{ line["neighbor"] }}
+{% endfor %}
+{% endif %}
+
+commit

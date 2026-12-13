@@ -1,0 +1,38 @@
+
+2026-12-05 11:33:58,743: %UNICON-INFO: +++ R3 logfile config1/connection_R3.txt +++
+
+2026-12-05 11:33:58,743: %UNICON-INFO: +++ Unicon plugin junos (unicon.plugins.junos) +++
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+
+2026-12-05 11:33:58,872: %UNICON-INFO: +++ connection to spawn: ssh -l noorur 192.168.83.133, id: 134849870186128 +++
+
+2026-12-05 11:33:58,872: %UNICON-ERROR: Use log_file() service for setting log file
+
+2026-12-05 11:33:58,873: %UNICON-INFO: connection to R3
+(noorur@192.168.83.133) Password:
+Last login: Sat Dec  5 11:28:17 2026 from 192.168.83.130
+--- JUNOS 23.2R2.21 Kernel 64-bit XEN JNPR-12.1-20240103.68b4802_buil
+noorur@R3> 
+
+2026-12-05 11:33:59,102: %UNICON-INFO: +++ R3 with via 'cli': enable +++
+
+2026-12-05 11:33:59,102: %UNICON-INFO: Storing credentials from default as current_credentials
+
+2026-12-05 11:33:59,103: %UNICON-INFO: +++ initializing handle +++
+
+2026-12-05 11:33:59,103: %UNICON-INFO: +++ R3 with via 'cli': enable +++
+
+2026-12-05 11:33:59,234: %UNICON-INFO: +++ R3 with via 'cli': executing command 'set cli screen-length 0' +++
+set cli screen-length 0 
+Screen length set to 0
+
+noorur@R3> 
+
+2026-12-05 11:33:59,450: %UNICON-INFO: +++ R3 with via 'cli': executing command 'set cli screen-width 0' +++
+set cli screen-width 0 
+Screen width set to 0
+
+noorur@R3> 

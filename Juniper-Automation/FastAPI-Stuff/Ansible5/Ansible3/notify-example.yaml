@@ -1,0 +1,23 @@
+---
+
+- name: "testing handlers"
+  hosts: juniper
+
+  tasks:
+    - name: "Test handler"
+      junipernetworks.junos.junos_config:
+        src: "ntp.j2"
+      notify: 
+        - ntp_handler_blah
+        - print_output
+
+  handlers:
+    - name: "ntp_handler_blah"
+      junipernetworks.junos.junos_command:
+        commands:
+          - show configuration system ntp
+      register: ntp_show
+
+    - name: "print_output"
+      debug:
+        msg: "{{ ntp_show }}"

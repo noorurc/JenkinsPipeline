@@ -1,0 +1,14 @@
+---
+
+- name: "Testing my module"
+  hosts: R1
+
+  tasks:
+    - name: "Testing this module actually works"
+      test_blah:
+        mystring: "this is my little test string"
+      register: result
+
+    - name: "Print the output of the module"
+      debug:
+        msg: "{{ result }}"
